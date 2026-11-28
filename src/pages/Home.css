@@ -503,6 +503,11 @@
 }
 
 /* ---------- Flood impacts slider ---------- */
+/* Sits closer to the planning-tool box above it than a normal section */
+.home-impacts {
+  padding-top: clamp(28px, 4vw, 44px);
+}
+
 .impact-slider {
   position: relative;
   border-radius: var(--radius-lg);

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { NavLink } from "react-router-dom";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
@@ -224,6 +224,23 @@ const ArrowRight = () => (
   </svg>
 );
 
+// Only the video on the visible slide plays (the slider keeps hidden copies of slides for looping).
+// People who ask their device for reduced motion get the video paused, with its play button.
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const syncSlideVideos = (root) => {
+  if (!root) return;
+  root.querySelectorAll(".slick-slide video").forEach((video) => {
+    const visible = video.closest(".slick-slide").classList.contains("slick-active");
+    if (visible && !prefersReducedMotion()) {
+      video.play().catch(() => {}); // the browser may still refuse; the controls stay available
+    } else {
+      video.pause();
+    }
+  });
+};
+
 const sliderSettings = {
   dots: true,
   infinite: true,
@@ -236,6 +253,14 @@ const sliderSettings = {
 };
 
 const Home = () => {
+  const impactRef = useRef(null);
+
+  // Start the video once the slider is on the page
+  useEffect(() => {
+    const timer = setTimeout(() => syncSlideVideos(impactRef.current), 300);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <div className="home">
       {/* ---------- Hero ---------- */}
@@ -316,14 +341,14 @@ const Home = () => {
       </section>
 
       {/* ---------- Flood impacts ---------- */}
-      <section className="container section">
+      <section className="container home-impacts">
         <h2 className="section-title home-section-title">Flood impacts</h2>
-        <div className="impact-slider">
-          <Slider {...sliderSettings}>
+        <div className="impact-slider" ref={impactRef}>
+          <Slider {...sliderSettings} afterChange={() => syncSlideVideos(impactRef.current)}>
             {images.map((item) => (
               <figure key={item.src} className="impact-slide">
                 {item.src.endsWith(".mp4") ? (
-                  <video className="impact-media" src={item.src} controls muted playsInline preload="metadata" />
+                  <video className="impact-media" src={item.src} controls muted loop playsInline preload="auto" />
                 ) : (
                   <img src={item.src} alt={item.title} className="impact-media" loading="lazy" />
                 )}
