@@ -1,0 +1,55 @@
+/* "About flood maps" box in the side panel: opens on hover or focus */
+.flood-records-container2 {
+  padding: 0;
+  border-radius: var(--radius);
+  background: var(--c-panel);
+  border: 1px solid var(--c-panel-border);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: var(--c-text);
+  overflow: hidden;
+}
+
+.tooltip-icon2 {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: default;
+}
+
+.tooltip-icon2::before {
+  content: "ⓘ";
+  margin-right: 8px;
+  color: var(--c-accent);
+}
+
+.flood-records-container2.expanded {
+  padding: 14px;
+  overflow-y: auto;
+}
+
+.tooltip-title2 h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.tooltip-text3 {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--c-text-2);
+}
+
+.tooltip-text3 p {
+  margin: 6px 0 0;
+}
+
+@media (max-width: 860px) {
+  .flood-records-container2 {
+    display: none;
+  }
+}

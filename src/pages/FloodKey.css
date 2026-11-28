@@ -1,0 +1,198 @@
+/* Right-hand legend: flood map colours for each lake level (8–20 ft),
+   with the record crests of 2023–2025 marked. Hover to see event counts. */
+.flood-records-container {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 0;
+  width: 80px;
+  padding: 8px;
+  border-radius: var(--radius);
+  background: var(--c-panel);
+  border: 1px solid var(--c-panel-border);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  font-family: var(--font-body);
+  transition: width 0.25s ease;
+}
+
+.flood-records-container.expanded {
+  width: 150px;
+}
+
+.flood-records-title {
+  position: relative;
+  display: block;
+  width: 62px;
+  margin-top: 6px;
+  padding: 6px 0;
+  border-radius: 8px;
+  color: var(--c-accent);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.flood-records-title:hover {
+  background: rgba(111, 211, 232, 0.12);
+  color: var(--c-accent-hover);
+}
+
+.flood-events-tooltip {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 200px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(4, 14, 24, 0.92);
+  border: 1px solid var(--c-panel-border);
+  color: var(--c-text-2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 25;
+}
+
+.flood-records-title:hover .flood-events-tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+.flood-records-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.flood-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  opacity: 0.92;
+  cursor: pointer;
+  transition: width 0.25s ease, opacity 0.2s ease, box-shadow 0.15s ease;
+}
+
+.flood-pill:hover {
+  opacity: 1;
+}
+
+.flood-pill.is-selected {
+  z-index: 2;
+  opacity: 1;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(4, 14, 24, 0.6);
+}
+
+.flood-pill:focus-visible {
+  z-index: 3;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.flood-text-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.flood-label {
+  position: absolute;
+  display: flex;
+  align-items: baseline;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.flood-unit {
+  margin-left: 2px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.hover-label {
+  opacity: 0;
+}
+
+.flood-pill:hover .default-label {
+  opacity: 0;
+}
+
+.flood-pill:hover .hover-label {
+  opacity: 1;
+}
+
+.flood-count {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Record crests */
+.record-marker {
+  position: absolute;
+  left: 100%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transform: translateY(50%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.flood-records-container.expanded .record-marker {
+  opacity: 1;
+}
+
+.record-line {
+  width: 14px;
+  border-top: 2px dashed #fff;
+}
+
+.record-year {
+  color: var(--c-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.flood-tooltip {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(4, 14, 24, 0.92);
+  color: var(--c-text);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@media (max-width: 860px) {
+  .flood-records-container {
+    display: none;
+  }
+}

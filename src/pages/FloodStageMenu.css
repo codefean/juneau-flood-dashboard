@@ -1,0 +1,90 @@
+/* NWS flood stages: click one to jump the map to that lake level */
+.accordion-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  border-radius: var(--radius);
+  background: var(--c-panel);
+  border: 1px solid var(--c-panel-border);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.accordion-section {
+  border-radius: 8px;
+  border-left: 4px solid var(--stage-color);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--c-text);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.accordion-section:hover,
+.accordion-section.expanded {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.action-stage {
+  --stage-color: var(--stage-action);
+}
+
+.minor-stage {
+  --stage-color: var(--stage-minor);
+}
+
+.moderate-stage {
+  --stage-color: var(--stage-moderate);
+}
+
+.major-stage {
+  --stage-color: var(--stage-major);
+}
+
+.accordion-section h4 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.accordion-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+}
+
+.accordion-arrow {
+  margin-left: 8px;
+  color: var(--c-muted);
+  transition: transform 0.2s ease;
+}
+
+.accordion-arrow.open {
+  transform: rotate(90deg);
+}
+
+.accordion-content {
+  padding: 0 12px 12px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.accordion-content p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--c-text-2);
+}
+
+.accordion-content strong {
+  color: var(--c-text);
+}
+
+@media (max-width: 860px) {
+  .accordion-container {
+    display: none;
+  }
+}

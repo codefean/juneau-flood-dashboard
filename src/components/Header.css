@@ -1,0 +1,225 @@
+.site-header {
+  position: relative;
+  z-index: 1000;
+  flex: none;
+}
+
+/* Header and nav use the same container and side margin as the page content */
+
+.header-top {
+  background: var(--c-bg-deep);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.header-top-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--c-text);
+}
+
+.brand-logo {
+  flex: none;
+  display: block;
+  width: auto;
+  height: 48px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 19px;
+}
+
+.brand-title-short {
+  display: none;
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--c-muted);
+  letter-spacing: 0.04em;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.partner-logos {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.partner-logo {
+  display: flex;
+  align-items: center;
+  padding: 4px 0;
+  opacity: 0.95;
+  transition: opacity 0.2s ease;
+}
+
+.partner-logo:hover {
+  opacity: 1;
+}
+
+.partner-logo img {
+  display: block;
+  width: auto;
+  height: 44px;
+}
+
+.partner-logo.logo-cmu img {
+  height: 38px;
+}
+
+.partner-logo.logo-casc img {
+  height: 36px;
+}
+
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--c-line-strong);
+  background: transparent;
+  color: var(--c-text);
+  cursor: pointer;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1080px) {
+  .partner-logos {
+    gap: 16px;
+  }
+
+  .partner-logo img {
+    height: 36px;
+  }
+
+  .partner-logo.logo-cmu img {
+    height: 31px;
+  }
+
+  .partner-logo.logo-casc img {
+    height: 30px;
+  }
+}
+
+/* ---------- Phone: brand + menu button, logos on their own strip ---------- */
+@media (max-width: 860px) {
+  .header-top-inner {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .brand {
+    flex: 1 1 auto;
+  }
+
+  .brand-logo {
+    height: 38px;
+  }
+
+  .brand-title {
+    font-size: 17px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  /* Smaller screens: partner logos live in the footer only */
+  .partner-logos {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-title-full {
+    display: none;
+  }
+
+  .brand-title-short {
+    display: inline;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+  }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 860px) {
+  .header-right {
+    gap: 8px;
+  }
+}
+
+/* Phones: keep brand, NWS status and menu on one row */
+@media (max-width: 860px) {
+  .header-top-inner {
+    flex-wrap: nowrap;
+  }
+
+  .brand {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .brand-text {
+    overflow: hidden;
+  }
+
+  .brand-title,
+  .brand-sub {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand {
+    gap: 10px;
+  }
+
+  .brand-logo {
+    height: 34px;
+  }
+
+  .brand-title {
+    font-size: 16px;
+  }
+}

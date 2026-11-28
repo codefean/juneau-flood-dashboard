@@ -1,0 +1,45 @@
+/* "?" markers on the Suicide Basin camera image */
+.image-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.info-marker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--stage-moderate);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.info-marker:hover {
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+}
+
+.info-box {
+  position: absolute;
+  z-index: 20;
+  min-width: 160px;
+  max-width: 240px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--c-bg-deep);
+  border: 1px solid var(--c-line-strong);
+  color: var(--c-text);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: left;
+  transform: translateX(-50%);
+}

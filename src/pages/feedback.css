@@ -1,0 +1,169 @@
+/* Feedback page: Google Form beside a sidebar */
+.feedback-page {
+  background: var(--c-bg);
+  padding-bottom: clamp(48px, 8vw, 88px);
+}
+
+.feedback-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+  gap: 24px;
+  align-items: start;
+  padding-top: clamp(28px, 5vw, 48px);
+}
+
+/* Google Forms are white: frame them in a white panel */
+.feedback-frame {
+  position: relative;
+  height: 1000px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--c-line-strong);
+  background: #fff;
+}
+
+.feedback-frame iframe {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.feedback-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #4b5b6b;
+  font-size: 15px;
+}
+
+.feedback-spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid #d7e0e8;
+  border-top-color: #1a7f96;
+  animation: feedback-spin 0.9s linear infinite;
+}
+
+@keyframes feedback-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.feedback-form-note {
+  margin: 12px 2px 0;
+  font-size: 14px;
+  color: var(--c-muted);
+}
+
+/* Sidebar */
+.feedback-aside {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.feedback-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+}
+
+.feedback-card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--c-text-2);
+}
+
+.feedback-card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.feedback-card-warning {
+  border-left: 4px solid var(--stage-minor);
+}
+
+.feedback-card-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--stage-minor);
+}
+
+.feedback-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.feedback-card-actions .btn {
+  min-height: 42px;
+  font-size: 14px;
+}
+
+.feedback-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--c-text-2);
+}
+
+.feedback-list strong {
+  color: var(--c-text);
+}
+
+.feedback-email {
+  font-size: 16px;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+@media (max-width: 960px) {
+  .feedback-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* On smaller screens the emergency note comes first, then the form */
+  .feedback-aside {
+    position: static;
+    display: contents;
+  }
+
+  .feedback-card-warning {
+    order: -1;
+  }
+
+  .feedback-card-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .feedback-frame {
+    height: 85vh;
+  }
+
+  .feedback-card-actions .btn {
+    flex: 1 1 100%;
+  }
+}

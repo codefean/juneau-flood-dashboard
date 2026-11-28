@@ -1,0 +1,47 @@
+/* Live lake level strip on phones (under the search box) */
+.level-card-mobile {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .level-card-mobile {
+    position: absolute;
+    top: 68px;
+    left: 12px;
+    right: 12px;
+    z-index: 5;
+    display: block;
+    padding: 8px 12px;
+    border-radius: var(--radius);
+    background: var(--c-panel);
+    border: 1px solid var(--c-panel-border);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    color: var(--c-text);
+  }
+
+  .level-card-mobile-text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .level-card-mobile-text .stage {
+    font-weight: 600;
+  }
+
+  .level-card-mobile-text .date {
+    font-size: 12px;
+    color: var(--c-muted);
+  }
+
+  .level-card-chip {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+  }
+}

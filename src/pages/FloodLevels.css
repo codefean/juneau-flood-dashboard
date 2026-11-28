@@ -1,0 +1,114 @@
+@import "mapbox-gl/dist/mapbox-gl.css";
+
+/* ---------- Layout: the map fills the space under the header ---------- */
+.floodlevels-page {
+  /* Map overlays: see-through, no drop shadows (same as the Alaska glacial lake map) */
+  --c-panel: rgba(4, 14, 24, 0.62);
+  --c-panel-border: rgba(255, 255, 255, 0.18);
+  --shadow: none;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--c-bg-deep);
+}
+
+.floodmap-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.mapboxgl-canvas:focus,
+.mapboxgl-canvas:focus-visible {
+  outline: none;
+}
+
+/* Shared panel look for every map overlay */
+.map-overlay,
+.flood-panel > *,
+.search-bar-container,
+.flood-records-container,
+.level-card-mobile {
+  font-family: var(--font-body);
+}
+
+/* ---------- Left panel (desktop) ---------- */
+.flood-panel {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 6;
+  width: 300px;
+  max-height: calc(100% - 64px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scrollbar-width: thin;
+}
+
+/* ---------- Hover popup (water depth / address) ---------- */
+.floodlevels-page .mapboxgl-popup {
+  max-width: 260px;
+  z-index: 90 !important;
+}
+
+.floodlevels-page .mapboxgl-popup-content {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--c-panel);
+  border: 1px solid var(--c-panel-border);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: var(--c-text);
+  font-family: var(--font-body);
+}
+
+.floodlevels-page .mapboxgl-popup-content p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.floodlevels-page .mapboxgl-popup-content b {
+  color: var(--c-muted);
+  font-weight: 600;
+}
+
+.floodlevels-page .mapboxgl-popup-tip {
+  display: none;
+}
+
+/* ---------- Loading overlay ---------- */
+.map-loading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+.map-loading-overlay .spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(255, 255, 255, 0.2);
+  border-top-color: var(--c-accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 860px) {
+  .flood-panel {
+    display: none;
+  }
+}

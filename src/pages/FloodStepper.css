@@ -1,0 +1,93 @@
+/* Lake level selector: − [ 12 ft ] + */
+.flood-stepper-wrapper {
+  width: 100%;
+}
+
+.stepper-container {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  padding: 6px;
+  border-radius: var(--radius);
+  background: var(--c-panel);
+  border: 1px solid var(--c-panel-border);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.stepper-button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  min-height: 56px;
+  padding: 0;
+  border: 1px solid var(--c-panel-border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--c-text);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.stepper-button:hover:not(:disabled) {
+  border-color: var(--c-accent);
+}
+
+.stepper-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Centre card takes the colour of the selected flood level */
+.flood-level-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  border-radius: 10px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  border: 0;
+  padding: 6px 8px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.flood-level-card:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.flood-level-card.dimmed {
+  opacity: 0.45;
+}
+
+.water-text {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+/* Phones: the stepper sits at the bottom of the map */
+@media (max-width: 860px) {
+  .flood-stepper-container .flood-stepper-wrapper {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 32px;
+    z-index: 6;
+    width: auto;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}

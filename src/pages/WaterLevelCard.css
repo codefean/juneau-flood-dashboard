@@ -1,0 +1,62 @@
+/* Live lake level in the flood map side panel */
+.level-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--c-panel);
+  border: 1px solid var(--c-panel-border);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: var(--c-text);
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.level-card:hover {
+  color: var(--c-text);
+  border-color: var(--c-accent);
+}
+
+.level-card-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.level-card-value {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.level-card-stage {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.level-card-note {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--c-text-2);
+}
+
+.level-card-chip {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.level-card-time {
+  font-size: 12px;
+  color: var(--c-muted);
+}

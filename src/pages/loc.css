@@ -1,0 +1,33 @@
+/* Cursor coordinates and elevation (flood map, bottom right, above the Mapbox credits) */
+.cursor-readout {
+  position: absolute;
+  right: 16px;
+  bottom: 36px;
+  z-index: 5;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--c-panel);
+  border: 1px solid var(--c-panel-border);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: var(--c-text-2);
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.cursor-readout strong {
+  margin-right: 2px;
+  color: var(--c-muted);
+  font-weight: 600;
+}
+
+/* Phones and tablets have no cursor */
+@media (max-width: 860px) {
+  .cursor-readout {
+    display: none;
+  }
+}

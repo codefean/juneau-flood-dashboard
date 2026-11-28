@@ -1,0 +1,75 @@
+/* Five-part NWS flood stage bar (current stage lit in its colour) */
+.flood-stage-container {
+  position: relative;
+  width: 100%;
+}
+
+.flood-stage-container .error-message,
+.flood-stage-container > p {
+  margin: 0;
+  color: var(--c-muted);
+  font-size: 14px;
+}
+
+.flood-stage-bar {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+}
+
+.flood-stage-section {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-text-2);
+  text-align: center;
+  cursor: default;
+  transition: background-color 0.2s ease;
+}
+
+.flood-stage-section .stage-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Lit stage: dark text on the bright stage colours */
+.flood-stage-section.highlight {
+  color: #111;
+  font-weight: 700;
+}
+
+.modal-dropdown {
+  z-index: 50;
+  transform: translateX(-50%);
+  margin-top: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--c-bg-deep);
+  color: var(--c-text);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.modal-dropdown p {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .flood-stage-bar {
+    flex-direction: column;
+  }
+
+  .flood-stage-section {
+    justify-content: flex-start;
+    min-height: 36px;
+    padding: 0 12px;
+  }
+}

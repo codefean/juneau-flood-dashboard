@@ -1,0 +1,103 @@
+/* NWS flood alert pill in the header */
+.flood-status-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--c-line-strong);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--c-text);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.flood-status-btn:hover {
+  color: var(--c-text);
+  border-color: var(--c-accent);
+}
+
+.flood-status-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c-muted);
+}
+
+.flood-status-btn.is-clear .flood-status-dot {
+  background: var(--stage-none);
+}
+
+.flood-status-btn.is-loading .flood-status-dot {
+  background: var(--c-muted);
+  animation: flood-pulse 1.2s ease-in-out infinite;
+}
+
+/* Active alerts stand out */
+.flood-status-btn.is-alert {
+  border-color: transparent;
+  color: #fff;
+}
+
+.flood-status-btn.is-alert .flood-status-dot {
+  background: #fff;
+  animation: flood-pulse 1.2s ease-in-out infinite;
+}
+
+.flood-status-btn.is-alert.is-warning {
+  background: var(--stage-moderate);
+}
+
+.flood-status-btn.is-alert.is-watch {
+  background: var(--stage-minor);
+  color: #1a1200;
+}
+
+.flood-status-btn.is-alert.is-watch .flood-status-dot {
+  background: #1a1200;
+}
+
+.flood-status-btn.is-alert.is-advisory {
+  background: var(--stage-action);
+  color: #1a1a00;
+}
+
+.flood-status-btn.is-alert.is-advisory .flood-status-dot {
+  background: #1a1a00;
+}
+
+@keyframes flood-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Phones: shorter pill */
+@media (max-width: 860px) {
+  .flood-status-btn {
+    min-height: 36px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .flood-status-btn.is-clear .flood-status,
+  .flood-status-btn.is-loading .flood-status,
+  .flood-status-btn.is-error .flood-status {
+    /* keep just "NWS" + dot when there's nothing to report */
+    font-size: 0;
+  }
+
+  .flood-status-btn.is-clear .flood-status::after,
+  .flood-status-btn.is-loading .flood-status::after,
+  .flood-status-btn.is-error .flood-status::after {
+    content: "NWS";
+    font-size: 12px;
+  }
+}
